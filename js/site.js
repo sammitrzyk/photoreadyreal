@@ -9,19 +9,6 @@
     set();
   });
 
-  // Reveal sticky CTAs after scrolling past the hero
-  var revealEls = document.querySelectorAll('.pr-reveal');
-  if (revealEls.length) {
-    var hero = document.querySelector('[data-hero]');
-    var threshold = hero ? hero.offsetHeight * 0.6 : 400;
-    var onScroll = function () {
-      var show = window.scrollY > threshold;
-      revealEls.forEach(function (el) { el.classList.toggle('is-visible', show); });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   // "What we handle" accordion
   var hItems = document.querySelectorAll('.pr-handle-item');
   var hImg = document.getElementById('pr-handle-img');
@@ -47,6 +34,16 @@
       }
     });
   });
+
+  // Floating "Let's Grab Coffee" CTA: shows shortly after the user starts scrolling
+  var floatCta = document.getElementById('pr-float-cta');
+  if (floatCta) {
+    var toggleFloatCta = function () {
+      floatCta.classList.toggle('is-visible', window.scrollY > 80);
+    };
+    window.addEventListener('scroll', toggleFloatCta, { passive: true });
+    toggleFloatCta();
+  }
 
   // Mobile menu
   var btn = document.querySelector('.pr-menubtn');
